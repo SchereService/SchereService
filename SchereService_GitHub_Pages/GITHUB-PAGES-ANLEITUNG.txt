@@ -1,0 +1,30 @@
+SCHERESERVICE – GITHUB PAGES
+
+Diese Projektdateien sind als statische Website vorbereitet. GitHub Pages
+kann HTML, JavaScript, CSS, Bilder und Payload-Dateien ausliefern. Es startet
+kein Python-Programm und bietet keine /event- oder /log-Endpunkte. Deshalb
+erscheinen die Laufzeitmeldungen nicht im PC-Terminal; die lokale Anzeige auf
+der Konsole bleibt davon getrennt.
+
+VEROEFFENTLICHUNG
+1. Auf GitHub ein neues Repository erstellen.
+2. Repository auf Public stellen.
+3. Den INHALT dieses Ordners in das Stammverzeichnis des Repositorys laden.
+   Wichtig: index.html und .nojekyll muessen direkt im Repository-Stamm liegen.
+   Nicht nur diese ZIP-Datei hochladen – GitHub Pages entpackt ZIP-Dateien nicht.
+4. Im Repository Settings -> Pages oeffnen.
+5. Unter Build and deployment: Deploy from a branch waehlen.
+6. Branch main und Ordner /(root) waehlen, dann Save.
+7. Warten, bis GitHub Pages die Website veroeffentlicht hat.
+8. Die angezeigte Adresse im PS4-Browser oeffnen:
+   https://DEIN-BENUTZERNAME.github.io/DEIN-REPOSITORY/
+
+HINWEISE
+- host.py und start.cmd werden von GitHub Pages nicht ausgefuehrt. Sie bleiben
+  fuer einen lokalen Betrieb auf dem PC enthalten.
+- Fuer GitHub Pages darf localhost.pem nicht hochgeladen werden.
+- Die Exploit-Skripte, Payloads und Firmware-Dateien wurden fuer diese
+  Hosting-Vorbereitung nicht umgeschrieben.
+- Ein erfolgreicher Upload oder eine veroeffentlichte Seite ist keine Garantie,
+  dass die Exploit-Kette auf einer bestimmten Konsole/Firmware funktioniert.
+- Originale Lizenz- und Drittanbieterhinweise unbedingt beibehalten.

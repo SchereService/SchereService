@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en" manifest="afterglow/combined.appcache">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SchereService | PS4 WebKit</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        transition: none !important;
+      }
+      :root {
+        --bg: #09090b;
+        --panel: #111113;
+        --border: #421820;
+        --text: #fafafa;
+        --muted: #b7a0a4;
+        --dim: #3f3f46;
+        --ok: #ff334d;
+        --bad: #f87171;
+        --warn: #e9d58a;
+        --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.5;
+        text-transform: none;
+        -webkit-font-smoothing: antialiased;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        text-transform: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .brand-icon {
+        position: relative;
+        display: block;
+        width: 15px;
+        height: 15px;
+        border: 2px solid var(--text);
+        background: transparent;
+      }
+      .brand-icon::after {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        background: var(--text);
+        animation: brand-blink 2.4s ease-in-out infinite;
+      }
+      @keyframes brand-blink {
+        0%,
+        70% {
+          opacity: 1;
+        }
+        85%,
+        100% {
+          opacity: 0.15;
+        }
+      }
+      .header-meta {
+        font-size: 13px;
+        color: var(--muted);
+        font-family: var(--mono);
+      }
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 24px 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .panel {
+        width: 100%;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        padding: 26px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--text);
+      }
+      h2 {
+        margin: 0 0 10px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .detected {
+        font: 13px/1.4 var(--mono);
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .mono {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--dim);
+        word-break: break-all;
+      }
+      .plain {
+        margin: 10px 0 14px;
+        max-width: 72ch;
+        color: var(--text);
+        font-size: 14px;
+      }
+      .note {
+        margin: 6px 0 14px;
+        color: var(--warn);
+        font-size: 13px;
+      }
+      .why {
+        color: var(--muted);
+        margin: 8px 0 16px;
+        font-size: 14px;
+      }
+      .why.bad {
+        color: var(--bad);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      a.btn {
+        display: inline-block;
+        border: 1px solid var(--text);
+        background: var(--text);
+        color: var(--bg);
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      a.btn.secondary {
+        border-color: var(--border);
+        background: transparent;
+        color: var(--text);
+      }
+      a.btn.small {
+        padding: 8px 12px;
+        font-size: 12px;
+        border-color: var(--border);
+        background: transparent;
+        color: var(--muted);
+      }
+      a.btn:hover {
+        border-color: var(--muted);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--border);
+        padding: 7px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        color: var(--dim);
+        font-weight: 600;
+      }
+      td code {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .hint {
+        color: var(--dim);
+        font-size: 12px;
+        margin-top: 12px;
+      }
+      .foot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: space-between;
+        color: var(--dim);
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      .foot a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .foot a:hover {
+        color: var(--text);
+      }
+      @media (max-width: 680px) {
+        header {
+          flex-wrap: wrap;
+          gap: 12px;
+          padding: 14px 16px;
+        }
+        main {
+          padding: 16px 10px 28px;
+        }
+        .panel {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span>SchereService</span>
+      </div>
+      <div class="header-meta">PS4 14.02 · WEBKIT</div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h1>SchereService WebKit Host</h1>
+        <div class="detected" id="detected">detecting console&hellip;</div>
+        <div class="detected" id="firmware"></div>
+        <p class="plain">
+          Lokaler PS4-WebKit-Host mit Payload-Auswahl. GoldHEN ist vorausgewählt.
+          Der Jailbreak wird nicht dauerhaft installiert; ein Neustart setzt den
+          temporären Zustand zurück.
+        </p>
+        <p class="note">
+          Hinweis: Vor dem Start Spiele schließen und Spielstände sichern.
+          Bei einem fehlgeschlagenen Versuch die Konsole neu starten.
+          Eine Speicherwarnung im Browser nur nach eigener Prüfung bestätigen.
+        </p>
+        <div class="why" id="why"></div>
+        <div class="actions" id="actions"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Firmware-Übersicht</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>console</th>
+              <th>firmware</th>
+              <th>Unterstützung</th>
+              <th>Test</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ps4</td>
+              <td><code>9.00 - 11.52</code></td>
+              <td>Legacy-Kette</td>
+              <td>self-test</td>
+            </tr>
+            <tr>
+              <td>ps4</td>
+              <td><code>12.00 - 13.52</code></td>
+              <td>Kernel-Kette</td>
+              <td>self-test</td>
+            </tr>
+            <tr>
+              <td>ps4</td>
+              <td><code>14.00 - 14.02</code></td>
+              <td>14.02-Kette</td>
+              <td>Kernel-Kette</td>
+            </tr>
+            <tr>
+              <td>ps5</td>
+              <td>as provided</td>
+              <td>Browser-Kette</td>
+              <td>self-test</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="hint">
+          Auf PS4 14.02 startet die Standardadresse automatisch die vorgesehene Kette.
+          Mit <code>?menu=1</code> bleibt dieses Menü geöffnet.
+        </div>
+        <div class="hint">
+          Die enthaltenen Funktionen und Firmware-Pfade hängen von der jeweiligen
+          Konsolen-Firmware ab.
+        </div>
+      </section>
+
+      <div class="foot">
+        <span>SchereService · Open-Source-Hinweise in den LICENSE-Dateien</span>
+        <span>
+          <a href="primitive-test.html">self-test</a>
+          &nbsp; <a href="diag.html">diagnostics</a>
+          &nbsp; <a href="afterglow/index.html">SchereService</a>
+          &nbsp; <a href="https://github.com/odiecay/pwn">source</a>
+        </span>
+      </div>
+    </main>
+
+    <script src="src/strategy.js?v=26"></script>
+    <script>
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var ua = navigator.userAgent;
+        var detected = document.getElementById('detected');
+        var firmware = document.getElementById('firmware');
+        var why = document.getElementById('why');
+        var actions = document.getElementById('actions');
+
+        if (typeof parsePlayStationUA !== 'function' || typeof routeFor !== 'function') {
+          detected.textContent = 'strategy.js failed to load';
+          why.className = 'why bad';
+          why.textContent = 'Check the server and src/strategy.js.';
+          return;
+        }
+
+        var ps = parsePlayStationUA(ua);
+
+        // Desktop preview: /?console=4&fw=14.02
+        if (params.get('console') && params.get('fw')) {
+          var fw = params.get('fw').split('.');
+          ps = {
+            console: Number.parseInt(params.get('console'), 10),
+            major: Number.parseInt(fw[0], 10),
+            minor: Number.parseInt(fw[1] || '0', 16),
+            key: params.get('fw'),
+          };
+        }
+
+        var route = ps ? routeFor(ps.console, ps.major, ps.minor) : null;
+        var menu = params.get('menu') === '1';
+
+        if (!ps) {
+          detected.textContent = 'Open this on the console';
+          why.textContent =
+            'This page routes by the PlayStation user agent. On a desktop use ?console=4&fw=14.02 to preview.';
+          add('Legacy-Modus', 'legacy.html', 'small');
+          add('SchereService', 'afterglow/index.html', 'small');
+          add('SchereService Optionen', 'afterglow/combined.html?menu=1', 'small');
+          return;
+        }
+
+        detected.textContent = 'PlayStation ' + ps.console;
+        firmware.textContent = 'firmware ' + versionKey(ps.major, ps.minor);
+
+        if (!route || !route.supported) {
+          why.className = 'why bad';
+          why.textContent = route && route.reason ? route.reason : 'Unsupported console.';
+          add('Self-test', 'primitive-test.html', 'small');
+          add('Diagnostics', 'diag.html', 'small');
+          return;
+        }
+
+        // The normal path: go straight to the recommended engine. The fast
+        // path is the whole point on 14.x, so no countdown and no extra tap.
+        if (!menu) {
+          var extra = params.get('debug') === '1' ? '&debug=1' : '';
+          var spray = params.get('spray');
+          if (spray === 'fast' || spray === 'original' || spray === 'stable') {
+            extra += '&spray=' + spray;
+          }
+          var sprayBuf = params.get('spraybuf');
+          if (sprayBuf) {
+            extra += '&spraybuf=' + sprayBuf;
+          }
+          var target =
+            route.engine === 'combined'
+              ? 'afterglow/combined.html?run=1&v=' + Date.now() + extra
+              : route.path;
+          location.replace(target);
+          return;
+        }
+
+        if (route.engine === 'combined') {
+          add('SchereService starten', 'afterglow/combined.html?run=1', '');
+          add('Choose payload', 'afterglow/combined.html?menu=1', 'secondary');
+          add('Alternative Startseite', 'afterglow/index.html', 'small');
+          add('Self-test', 'primitive-test.html', 'small');
+          add('Diagnostics', 'diag.html', 'small');
+        } else if (route.engine === 'afterglow') {
+          add('SchereService starten', route.path, '');
+          add('Self-test', 'primitive-test.html', 'small');
+          add('Diagnostics', 'diag.html', 'small');
+        } else {
+          add('SchereService starten', route.path, '');
+          add('Self-test', 'primitive-test.html', 'small');
+          add('Diagnostics', 'diag.html', 'small');
+        }
+
+        function add(label, href, cls) {
+          var a = document.createElement('a');
+          a.className = 'btn ' + (cls || '');
+          a.href = href;
+          a.textContent = label;
+          actions.appendChild(a);
+          return a;
+        }
+      })();
+    </script>
+  </body>
+</html>

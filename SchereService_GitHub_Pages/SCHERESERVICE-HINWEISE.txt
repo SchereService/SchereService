@@ -1,0 +1,12 @@
+SCHERESERVICE – PS4 WEBKIT HOST
+
+Start unter Windows: start.cmd doppelklicken.
+Anschließend die angezeigte lokale Adresse im PS4-Browser öffnen.
+
+Die sichtbare Benutzeroberfläche wurde auf SchereService umgestaltet.
+Exploit-Skripte, Payloads, Firmware-Offsets und Startlogik wurden nicht geändert.
+Die ursprünglichen Lizenz- und Drittanbieterhinweise bleiben in den LICENSE-
+und THIRD_PARTY-Dateien erhalten.
+
+Hinweis: Die enthaltenen Firmware-Pfade sind keine Garantie für einen Erfolg.
+Nicht aktualisieren, wenn die Konsole auf einer gewünschten Firmware bleiben soll.
